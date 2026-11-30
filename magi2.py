@@ -25,7 +25,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-VERSAO = "1.0.0"
+VERSAO = "1.1.0"
 
 MODOS = {"texto": "text-to-video", "imagem": "image-to-video", "referencia": "reference-to-video"}
 PROPORCOES = {"21:9", "16:9", "4:3", "1:1", "3:4", "9:16"}
@@ -64,6 +64,26 @@ def _seg(marca: str) -> float:
     return float(marca)
 
 
+def url_publica(u) -> bool:
+    """http(s) e fora de localhost e de rede privada: a API precisa conseguir baixar o arquivo."""
+    from urllib.parse import urlparse
+    import ipaddress
+    try:
+        pu = urlparse(str(u))
+    except ValueError:
+        return False
+    if pu.scheme not in ("http", "https") or not pu.hostname:
+        return False
+    host = pu.hostname.lower()
+    if host == "localhost" or host.endswith(".local"):
+        return False
+    try:
+        ip = ipaddress.ip_address(host)
+        return not (ip.is_private or ip.is_loopback or ip.is_link_local)
+    except ValueError:
+        return True
+
+
 def validar(p: dict) -> list[str]:
     """Levanta ErroPedido no que impede o envio; devolve avisos no que só é arriscado."""
     avisos: list[str] = []
@@ -89,14 +109,15 @@ def validar(p: dict) -> list[str]:
             if n > lim:
                 raise ErroPedido(f"{tipo}: {n} referências; o limite é {lim}")
             for r in refs.get(tipo) or []:
-                if not str(r.get("url", "")).startswith("http"):
-                    raise ErroPedido(f"{tipo}: toda referência precisa de url pública (http...); veio {r.get('url')!r}")
+                if not url_publica(r.get("url", "")):
+                    raise ErroPedido(f"{tipo}: toda referência precisa de url pública (http/https, fora de "
+                                     f"localhost e de rede privada); veio {r.get('url')!r}")
         if total == 0:
             raise ErroPedido("modo referencia sem nenhuma referência")
     elif refs:
         raise ErroPedido(f"referencias só valem no modo referencia (modo atual: {modo})")
     if modo == "imagem":
-        if not str(quadros.get("primeiro", "")).startswith("http"):
+        if not url_publica(quadros.get("primeiro", "")):
             raise ErroPedido("modo imagem precisa de quadros.primeiro com url pública")
         if "proporcao" in p:
             avisos.append("no modo imagem a proporção segue a imagem; 'proporcao' é ignorada")
@@ -299,11 +320,15 @@ def revisar(video: Path, saida: Path | None = None, n: int = 6) -> Path:
     pasta = saida.parent / (saida.stem + "_q")
     pasta.mkdir(parents=True, exist_ok=True)
     quadros = []
+    com_texto = "drawtext" in subprocess.run([_ffmpeg(), "-hide_banner", "-filters"], capture_output=True,
+                                             text=True).stdout
     for i in range(n):
         t = d * (i + 0.5) / n
         q = pasta / f"q{i}.png"
         subprocess.run([_ffmpeg(), "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1",
-                        "-vf", f"scale=480:-2,drawtext=text='{t:.1f}s':x=8:y=8:fontsize=24:fontcolor=white:box=1:boxcolor=black@0.6",
+                        "-vf", "scale=480:270:force_original_aspect_ratio=decrease,pad=480:270:(ow-iw)/2:(oh-ih)/2"
+                        + (f",drawtext=text='{t:.1f}s':x=8:y=8:fontsize=24:fontcolor=white:box=1:boxcolor=black@0.6"
+                           if com_texto else ""),
                         str(q)], check=True)
         quadros.append(q)
     entradas = sum((["-i", str(q)] for q in quadros), [])
@@ -324,19 +349,53 @@ def _pos(i: int, cols: int) -> str:
     return f"{x}_{y}"
 
 
+def _tem_audio(video: Path) -> bool:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                          "-of", "csv=p=0", str(video)], capture_output=True, text=True).stdout
+    return bool(out.strip())
+
+
+def _tamanho(video: Path) -> tuple[int, int]:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                          "-of", "csv=s=x:p=0", str(video)], capture_output=True, text=True, check=True).stdout
+    w, h = out.strip().split("x")[:2]
+    return int(w), int(h)
+
+
 def emendar(saida: Path, clipes: list[Path]) -> Path:
-    """Emenda clipes com reencode (padroniza 1920x1080/25fps ou o tamanho do 1º clipe), mantendo o áudio."""
+    """Emenda clipes reencodando no tamanho do 1º clipe, a 25 fps.
+
+    Clipe de outro tamanho ganha escala com faixas pretas; clipe sem áudio (gerado com audio: false) ganha silêncio."""
     if len(clipes) < 2:
         raise SystemExit("emendar precisa de pelo menos 2 clipes")
-    entradas = sum((["-i", str(c)] for c in clipes), [])
+    for c in clipes:
+        if not Path(c).exists():
+            raise SystemExit(f"clipe não encontrado: {c}")
+    w, h = _tamanho(clipes[0])
+    entradas: list[str] = []
+    filtros: list[str] = []
+    pares = ""
+    idx = 0
+    for i, c in enumerate(clipes):
+        entradas += ["-i", str(c)]
+        vi, idx = idx, idx + 1
+        filtros.append(f"[{vi}:v]scale={w}:{h}:force_original_aspect_ratio=decrease,"
+                       f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=25,format=yuv420p[v{i}]")
+        if _tem_audio(c):
+            filtros.append(f"[{vi}:a]aresample=48000,aformat=channel_layouts=stereo[a{i}]")
+        else:
+            entradas += ["-f", "lavfi", "-t", f"{duracao_video(c):.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
+            ai, idx = idx, idx + 1
+            filtros.append(f"[{ai}:a]aformat=channel_layouts=stereo[a{i}]")
+        pares += f"[v{i}][a{i}]"
     n = len(clipes)
-    partes = "".join(f"[{i}:v]setsar=1,fps=25[v{i}];" for i in range(n))
-    concat = "".join(f"[v{i}][{i}:a]" for i in range(n))
-    filtro = f"{partes}{concat}concat=n={n}:v=1:a=1[v][a]"
-    subprocess.run([_ffmpeg(), "-y", "-v", "error", *entradas, "-filter_complex", filtro, "-map", "[v]", "-map", "[a]",
-                    "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-                    str(saida)], check=True)
-    print(f"emendado: {saida} ({n} clipes)")
+    filtro = ";".join(filtros) + f";{pares}concat=n={n}:v=1:a=1[v][a]"
+    r = subprocess.run([_ffmpeg(), "-y", "-v", "error", *entradas, "-filter_complex", filtro, "-map", "[v]",
+                        "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                        "-b:a", "192k", str(saida)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit(f"ffmpeg não conseguiu emendar: {r.stderr.strip()[-400:]}")
+    print(f"emendado: {saida} ({n} clipes, {w}x{h})")
     return saida
 
 
@@ -353,16 +412,23 @@ def _mostrar_pedido(p: dict, via: str) -> dict:
     return body
 
 
+def _via(arg: str | None, p: dict) -> str:
+    v = arg or p.get("via", "kie")
+    if v not in VIAS:
+        raise ErroPedido(f"via '{v}' não existe; use {', '.join(sorted(VIAS))}")
+    return v
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="magi2", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--versao", action="version", version=f"magi2 {VERSAO}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("montar"); s.add_argument("pedido")
-    s = sub.add_parser("pedido"); s.add_argument("pedido"); s.add_argument("--via", default=None)
-    s = sub.add_parser("enviar"); s.add_argument("pedido"); s.add_argument("--via", default=None)
+    s = sub.add_parser("pedido"); s.add_argument("pedido"); s.add_argument("--via", choices=sorted(VIAS))
+    s = sub.add_parser("enviar"); s.add_argument("pedido"); s.add_argument("--via", choices=sorted(VIAS))
     s.add_argument("--sim", action="store_true", help="confirma o gasto; sem isto nada é enviado")
     s.add_argument("--saida", default=None, help="MP4 de saída (padrão: ao lado do pedido)")
-    s = sub.add_parser("status"); s.add_argument("task_id"); s.add_argument("--via", default="kie")
+    s = sub.add_parser("status"); s.add_argument("task_id"); s.add_argument("--via", default="kie", choices=sorted(VIAS))
     s = sub.add_parser("revisar"); s.add_argument("video"); s.add_argument("--quadros", type=int, default=6)
     s = sub.add_parser("emendar"); s.add_argument("saida"); s.add_argument("clipes", nargs="+")
     a = ap.parse_args(argv)
@@ -375,10 +441,10 @@ def main(argv: list[str] | None = None) -> int:
             print(montar(p))
         elif a.cmd == "pedido":
             p = carregar(a.pedido)
-            _mostrar_pedido(p, a.via or p.get("via", "kie"))
+            _mostrar_pedido(p, _via(a.via, p))
         elif a.cmd == "enviar":
             p = carregar(a.pedido)
-            via_nome = a.via or p.get("via", "kie")
+            via_nome = _via(a.via, p)
             body = _mostrar_pedido(p, via_nome)
             if not a.sim:
                 print("\nnada enviado: repita com --sim para confirmar o gasto")
@@ -396,7 +462,9 @@ def main(argv: list[str] | None = None) -> int:
             revisar(destino)
         elif a.cmd == "status":
             estado, url, _ = VIAS[a.via]().status(a.task_id)
-            print(estado, url or "")
+            print(f"estado: {estado}")
+            if url:
+                print(f"vídeo: {url}\nbaixe com: curl -L -o video.mp4 '{url}' && python3 magi2.py revisar video.mp4")
         elif a.cmd == "revisar":
             revisar(Path(a.video), n=a.quadros)
         elif a.cmd == "emendar":

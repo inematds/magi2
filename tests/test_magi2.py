@@ -98,6 +98,19 @@ class TestValidar(unittest.TestCase):
             magi2.validar({"modo": "referencia", "duracao": 8, "quadros": {"primeiro": "https://a/q.png"},
                            "referencias": {"imagens": [{"url": "https://a/1.png"}]}})
 
+    def test_url_local_ou_privada_barrada(self):
+        for u in ("http://localhost/a.png", "http://127.0.0.1/a.png", "http://192.168.0.5/a.png",
+                  "http://10.0.0.2/a.png", "ftp://a.com/a.png", "foto.png"):
+            with self.subTest(u), self.assertRaises(magi2.ErroPedido):
+                magi2.validar({"modo": "referencia", "duracao": 8, "referencias": {"imagens": [{"url": u}]}})
+        self.assertTrue(magi2.url_publica("https://exemplo.com/a.png"))
+
+    def test_via_invalida(self):
+        with self.assertRaises(magi2.ErroPedido):
+            magi2._via(None, {"via": "xyz"})
+        with self.assertRaises(SystemExit):
+            magi2.main(["pedido", str(RAIZ / "modelos" / "01-motion-graphics.yaml"), "--via", "xyz"])
+
     def test_imagem_sem_primeiro_quadro(self):
         with self.assertRaises(magi2.ErroPedido):
             magi2.validar({"modo": "imagem", "duracao": 8})
@@ -169,12 +182,29 @@ class TestCustoEEnvio(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("ffmpeg"), "precisa de ffmpeg")
 class TestFfmpeg(unittest.TestCase):
-    def clipe(self, d, nome, cor):
+    def clipe(self, d, nome, cor, tam="320x180", som=True):
         saida = Path(d) / nome
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color={cor}:s=320x180:d=2:r=25",
-                        "-f", "lavfi", "-i", "sine=frequency=440:duration=2", "-shortest",
-                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(saida)], check=True)
+        audio = ["-f", "lavfi", "-i", "sine=frequency=440:duration=2", "-shortest", "-c:a", "aac"] if som else ["-an"]
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color={cor}:s={tam}:d=2:r=25",
+                        *audio, "-c:v", "libx264", "-pix_fmt", "yuv420p", str(saida)], check=True)
         return saida
+
+    def test_emendar_clipe_mudo_e_tamanho_diferente(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = self.clipe(d, "a.mp4", "red")
+            b = self.clipe(d, "b.mp4", "blue", tam="180x320", som=False)
+            junto = Path(d) / "junto.mp4"
+            with redirect_stdout(io.StringIO()):
+                magi2.emendar(junto, [a, b])
+            self.assertEqual(magi2._tamanho(junto), (320, 180))
+            self.assertTrue(magi2._tem_audio(junto))
+            self.assertAlmostEqual(magi2.duracao_video(junto), 4.0, delta=0.3)
+
+    def test_emendar_clipe_inexistente(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = self.clipe(d, "a.mp4", "red")
+            with self.assertRaises(SystemExit):
+                magi2.emendar(Path(d) / "x.mp4", [a, Path(d) / "nao-existe.mp4"])
 
     def test_revisar_e_emendar(self):
         with tempfile.TemporaryDirectory() as d:

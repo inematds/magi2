@@ -35,6 +35,9 @@ envia, espera, baixa e entrega uma folha de quadros para você conferir.
 - **Folha de personagem:** uma imagem com o personagem de frente, de costas e em close, usada como referência para o rosto não mudar.
 - **taskId:** o número da tarefa que a API devolve; com ele você consulta e baixa o vídeo depois.
 - **fps:** quadros por segundo (o MAGI-2 gera a 25).
+- **Sincronia labial:** a boca do personagem acompanhando a fala.
+- **UGC:** vídeo com cara de feito por usuário comum no celular (modelo 02).
+- **Refação:** gerar de novo porque a primeira saiu ruim; por isso o orçamento conta o dobro.
 - **Bucket:** pasta de arquivos na nuvem com link público (S3, R2, GCS…).
 
 ## 2. Antes de começar
@@ -91,6 +94,8 @@ for f in magi2.py PROMPTS.md FONTES.md PLAYBOOK.md tests/test_magi2.py modelos/f
 done
 ```
 
+ffmpeg: `sudo apt install ffmpeg` (Ubuntu/Debian) ou `brew install ffmpeg` (macOS).
+
 PyYAML (escolha um; no Ubuntu 24.04 o `pip install --user` é bloqueado pelo sistema):
 ```bash
 sudo apt install python3-yaml                                   # Ubuntu/Debian
@@ -122,8 +127,8 @@ O que importa dentro dele:
            "reference_image_urls": ["https://..."], "reference_audio_urls": ["https://..."]}}
 ```
 
-Prompt para construir com agente, se preferir escrever do zero (com `PROMPTS.md` e `FONTES.md` já na pasta, passo 1):
-> Crie `magi2.py` em Python só com biblioteca padrão + PyYAML. Subcomandos `montar`, `pedido`, `enviar --sim`, `status`, `revisar`, `emendar`. Leia um pedido YAML com os campos da tabela do passo 3 do PLAYBOOK.md (exemplos em `modelos/`). Valide os limites do MAGI-2 listados em `FONTES.md`. Monte o prompt na ordem de blocos de `PROMPTS.md`. Nunca envie nada sem `--sim`. Chave só do ambiente (`KIE_API_KEY`), nunca impressa. `--via` aceita só `kie` e `sand`. Use `createTask` e `recordInfo` do kie. `revisar` faz uma folha de 6 quadros com ffmpeg; `emendar` junta clipes a 25 fps no tamanho do primeiro, pondo silêncio no clipe sem áudio. Versão `1.1.0` em `--versao`. Faça passar `tests/test_magi2.py`.
+Prompt para construir com agente, se preferir escrever do zero (com `PROMPTS.md`, `FONTES.md` e `tests/` já na pasta, passo 1):
+> Leia `tests/test_magi2.py` antes: ele define os nomes das funções e as mensagens que o motor precisa ter. Crie `magi2.py` em Python só com biblioteca padrão + PyYAML. Subcomandos `montar`, `pedido`, `enviar --sim`, `status`, `revisar`, `emendar`. Leia um pedido YAML com os campos da tabela do passo 3 do PLAYBOOK.md (exemplos em `modelos/`). Valide os limites do MAGI-2 listados em `FONTES.md`. Monte o prompt na ordem de blocos de `PROMPTS.md`. Nunca envie nada sem `--sim`. Chave só do ambiente (`KIE_API_KEY`), nunca impressa. `--via` aceita só `kie` e `sand`. Use `createTask` e `recordInfo` do kie. `revisar` faz uma folha de 6 quadros com ffmpeg; `emendar` junta clipes a 25 fps no tamanho do primeiro, pondo silêncio no clipe sem áudio. Versão `1.1.0` em `--versao`. Faça passar `tests/test_magi2.py`.
 
 Conferência: `python3 magi2.py --versao` → `magi2 1.1.0`.
 
@@ -185,7 +190,7 @@ export KIE_API_KEY=<SUA_CHAVE>
 python3 magi2.py enviar meu-pedido.yaml          # mostra o custo e NÃO envia
 python3 magi2.py enviar meu-pedido.yaml --sim    # envia, espera até 30 min e baixa
 ```
-Conferência: `enviado: task ...`, uma linha de estado a cada 15 s, depois `baixado: meu-pedido.mp4` e `folha de revisão: meu-pedido.revisao.png`.
+Conferência: primeiro o JSON e a linha de custo, depois `enviado: task ...`, uma linha de estado a cada 15 s (`   15s  generating`), depois `baixado: meu-pedido.mp4` e `folha de revisão: meu-pedido.revisao.png`.
 
 Se a espera passar de 30 min: `python3 magi2.py status <task_id>` → `estado: <nome>` e, quando pronto, `vídeo: <url>` com o comando para baixar e revisar.
 Os nomes de estado vêm do kie (fonte não verificada): o motor trata `success`/`succeeded`/`completed`/`done` como pronto e `fail`/`failed`/`error` como falha; qualquer outro (ex.: `waiting`, `generating`) é "ainda gerando".
@@ -194,7 +199,7 @@ Os nomes de estado vêm do kie (fonte não verificada): o motor trata `success`/
 A classe `ViaSand` existe e hoje recusa o envio de propósito. Prompt:
 > Leia a documentação da API em https://platform.sand.ai/ . Preencha `ViaSand.enviar` e `ViaSand.status` em `magi2.py` com o endpoint, o cabeçalho de autenticação (`SAND_API_KEY` do ambiente) e o formato real da resposta, mapeando os mesmos campos de `corpo()`. Acrescente um teste com API falsa como o `test_enviar_kie_monta_chamada_e_baixa`.
 
-Conferência: o teste novo de `ViaSand` passa (`python3 -m unittest discover -s tests`), e `python3 magi2.py enviar meu-pedido.yaml --via sand --sim` deixa de mostrar `via sand ainda não configurada`. Antes de preencher, essa mensagem é o comportamento esperado.
+Conferência: o teste novo de `ViaSand` passa (`python3 -m unittest discover -s tests`), e `python3 magi2.py enviar meu-pedido.yaml --via sand` (sem `--sim`, não gasta) mostra `via: sand`. Depois de preenchida, `--sim` é um envio real e pago (~US$ 0,08 × segundos): faça o primeiro com um pedido de 4 s. Antes de preencher, essa mensagem é o comportamento esperado.
 
 ### Passo 10 — Revisar e emendar · 🧠 você + ⚙️
 ```bash
@@ -203,7 +208,7 @@ python3 magi2.py emendar final.mp4 clipe1.mp4 clipe2.mp4 clipe3.mp4
 ```
 Na folha: o rosto e os detalhes travados se mantêm? O texto saiu escrito certo?
 **O áudio você ouve com fone**: eco, voz mudando, fala cortada no fim. Se o som falhar, gere de novo com `audio: false` no pedido e ponha a voz por cima. O `emendar` aceita clipe sem áudio (põe silêncio) e clipe de outro tamanho (ajusta ao primeiro, com faixas pretas).
-Conferência: `folha de revisão: ...png` e `emendado: final.mp4 (3 clipes, 1920x1080)`. O tamanho é o do 1º clipe: `1080x1920` se ele for 9:16.
+Conferência: `folha de revisão: meu-pedido.revisao.png (6 quadros, 2 linhas)` e `emendado: final.mp4 (3 clipes, 1920x1080)`. O tamanho é o do 1º clipe: `1080x1920` se ele for 9:16.
 
 ## 5. Agendamento e monitoramento
 
@@ -218,7 +223,7 @@ nohup sh -c "for p in lote/*.yaml; do [ -f \"\${p%.yaml}.mp4\" ] && continue; $P
 tail -f lote/lote.log        # acompanhar; Ctrl+C só para de olhar
 ```
 Todo envio grava `data via task_id` em `<pedido>.tarefas.txt`. Esse arquivo é o seu registro do que foi gasto.
-Para parar o lote: `pkill -f "magi2.py enviar"` (a tarefa já enviada continua na API; consulte com `status`).
+Para parar o lote: `pkill -f "magi2.py enviar"`. Isso corta também a espera do envio em curso: a tarefa continua (e é paga) na API, mas o `.mp4` não é baixado. Busque depois com `status <task_id>`, pegando o id no `.tarefas.txt`.
 
 ## 6. Quando der errado
 

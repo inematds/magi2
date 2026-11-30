@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.mp4
+*.revisao.png
+*.tarefas.txt
+.env
+lote/

@@ -1,0 +1,18 @@
+# Nível 5 — seus gestos num personagem. Movimentos lentos e claros copiam melhor.
+modo: referencia
+via: kie
+duracao: 8
+proporcao: "16:9"
+referencias:
+  imagens:
+    - url: https://exemplo.com/astronauta.jpg
+      funcao: o astronauta, visual, traje, boné, bigode e a cabine da nave.
+  videos:
+    - url: https://exemplo.com/meus-gestos.mp4
+      funcao: o movimento a copiar.
+prompt_livre: >
+  O astronauta da Image 1 faz exatamente o movimento do Video 1: os mesmos movimentos de cabeça, gestos das mãos,
+  balanço do corpo e boca, no mesmo tempo. Mantenha o visual, o traje, o boné, o bigode e a cabine da Image 1.
+  Qualidade de longa-metragem de animação 3D.
+travas:
+  - O boné fica na cabeça o tempo todo.

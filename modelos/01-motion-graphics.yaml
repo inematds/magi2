@@ -1,0 +1,25 @@
+# Nível 1 — motion graphics só com texto. Troque as palavras entre aspas.
+modo: texto
+via: kie
+duracao: 15
+proporcao: "16:9"
+audio: true
+cena: >
+  Promo de 15 segundos de um curso aberto chamado "Vídeo com IA". Motion design premium:
+  objetos 3D brilhantes misturados com rabiscos 2D de traço fino.
+formato: >
+  Fundo marfim com grade fina de pontos. Brilho laranja suave no canto inferior esquerdo,
+  brilho azul suave no canto inferior direito. Peças 3D brilhantes, elásticas, com movimento rápido.
+acao:
+  - t: "0:00-0:03"
+    texto: 'Um balão de conversa 3D cai e quica. O título se digita: "Pare de fazer o trabalho chato."'
+  - t: "0:03-0:07"
+    texto: "O balão se divide em cinco peças 3D: e-mail, agenda, planilha, nota fiscal, vídeo. Uma seta 2D desenhada à mão passa por elas."
+  - t: "0:07-0:11"
+    texto: 'Cada peça vira um visto verde, uma de cada vez, no ritmo. Entra a frase "Deixe a IA fazer."'
+  - t: "0:11-0:15"
+    texto: 'Todas as peças se juntam numa peça grande com as palavras "Vídeo com IA".'
+audio_desc: Um pop suave em cada pouso, um tique em cada visto, base eletrônica leve e animada.
+travas:
+  - 'Cada palavra escrita exatamente assim: "Pare de fazer o trabalho chato." / "Deixe a IA fazer." / "Vídeo com IA".'
+  - Nenhum outro texto.

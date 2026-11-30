@@ -1,0 +1,23 @@
+# Nível 4 — seu vídeo real + algo novo. Grave 5 a 10 s com a câmera parada.
+modo: referencia
+via: kie
+duracao: 8
+proporcao: "16:9"
+referencias:
+  videos:
+    - url: https://exemplo.com/meu-video.mp4
+      funcao: eu falando para a câmera no estúdio.
+cena: >
+  Edite o Video 1. Mantenha o Video 1 exatamente como está: o mesmo homem, as mesmas palavras, a mesma boca
+  e os mesmos movimentos das mãos, o mesmo enquadramento e a mesma sala, quadro a quadro. Só acrescente o que vem abaixo.
+acao:
+  - t: "0:00-0:03"
+    texto: Um dragãozinho laranja, do tamanho de um gato, entra voando pela direita e pousa no encosto da cadeira, acima do ombro esquerdo dele. Ele não percebe.
+  - t: "0:03-0:06"
+    texto: O dragão inclina a cabeça, olha para ele e solta uma baforada pequena de fumaça.
+  - t: "0:06-0:08"
+    texto: Começa a cair uma neve leve dentro da sala, pegando as luzes coloridas do estúdio.
+audio_desc: A voz dele do Video 1 como som principal. Acrescente bater de asas leve no pouso e um som de baforada. Sem música.
+travas:
+  - Rosto, roupa, microfone e sala ficam exatamente como no Video 1.
+  - O dragão fica atrás do ombro e nunca cobre o rosto. Sem texto.

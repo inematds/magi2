@@ -1,0 +1,15 @@
+# Prompt curto: só referências e três momentos. O modelo escolhe enquadramento e cortes sozinho (blog da Sand.ai).
+modo: referencia
+via: kie
+duracao: 15
+proporcao: "16:9"
+referencias:
+  imagens:
+    - {url: https://exemplo.com/personagem-a.png, funcao: "personagem A."}
+    - {url: https://exemplo.com/personagem-b.png, funcao: "personagem B."}
+    - {url: https://exemplo.com/barco.png, funcao: "o barco no rio, à noite, com neblina."}
+prompt_livre: >
+  Três momentos: 1) A e B conversam baixo no barco, desconfiados. 2) A revela o plano e B ri.
+  3) Os dois olham o rio enquanto a neblina se abre.
+travas:
+  - Falas em português do Brasil. Sem texto.

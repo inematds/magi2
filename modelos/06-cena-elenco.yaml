@@ -1,0 +1,28 @@
+# Nível 6 — cena com elenco a partir de 6 imagens. Faça uma folha de personagem para cada lutador (modelos/folha-personagem.md).
+modo: referencia
+via: kie
+duracao: 15
+proporcao: "16:9"
+referencias:
+  imagens:
+    - {url: https://exemplo.com/menina.png, funcao: "a menina de lenço vermelho e cajado de madeira: rosto, cabelo, roupa e arma 100% como na folha, em todos os planos."}
+    - {url: https://exemplo.com/raposa.png, funcao: "o guerreiro com cabeça de raposa e duas lâminas: 100% como na folha, em todos os planos."}
+    - {url: https://exemplo.com/arena.png, funcao: "a arena de pedra em ruínas."}
+    - {url: https://exemplo.com/lobo.png, funcao: "o lobo espiritual gigante."}
+    - {url: https://exemplo.com/plateia.png, funcao: "a plateia."}
+    - {url: https://exemplo.com/amuleto.png, funcao: "o amuleto de jade que ela usa."}
+cena: >
+  Duelo de anime ao pôr do sol numa arena de pedra em ruínas. A menina da Image 1 luta com o guerreiro raposa da Image 2.
+  A plateia da Image 5 assiste. Qualidade de anime de TV.
+formato: Seis planos. Cortes secos em 2.5, 5.0, 7.5, 10.0 e 12.5 segundos.
+acao:
+  - {t: "0.0-2.5", texto: "PLANO 1. Aberto. Eles se encaram na arena. Vento leva poeira e o lenço dela."}
+  - {t: "2.5-5.0", texto: "PLANO 2. A plateia da Image 5 grita, punhos para cima."}
+  - {t: "5.0-7.5", texto: "PLANO 3. Travelling lateral. Ele avança da esquerda para a direita, as lâminas brilham, ela bloqueia com o cajado. Faíscas."}
+  - {t: "7.5-10.0", texto: "PLANO 4. Close. Ela arranca o amuleto de jade da Image 6. Explode uma luz azul."}
+  - {t: "10.0-12.5", texto: "PLANO 5. Contra-plongée. O lobo espiritual da Image 4 surge atrás dela, uivando."}
+  - {t: "12.5-15.0", texto: "PLANO 6. Médio. O guerreiro raposa abaixa as lâminas e se curva. Ela sorri."}
+audio_desc: Vento, pano estalando, choque de cajado e lâmina, a plateia, um estalo de vidro, um uivo grave, tambores taiko leves. Sem diálogo.
+travas:
+  - Mesmos rostos em todos os planos. Sem texto.
+  - Ação sempre da esquerda para a direita.

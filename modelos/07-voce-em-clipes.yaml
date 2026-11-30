@@ -1,0 +1,33 @@
+# Nível 7 adaptado — você com seu rosto e sua voz. Faça CLIPES DE 8 s (um por arquivo) e junte com `magi2.py emendar`.
+# Em 30 s seguidos o rosto real vai mudando (teste publicado); o Seedance ganhou neste caso.
+modo: referencia
+via: kie
+duracao: 8
+proporcao: "9:16"
+rosto_real: true
+referencias:
+  imagens:
+    - {url: https://exemplo.com/eu-frente.jpg, funcao: "meu rosto de frente."}
+    - {url: https://exemplo.com/eu-esquerda.jpg, funcao: "meu rosto pela esquerda."}
+    - {url: https://exemplo.com/eu-direita.jpg, funcao: "meu rosto pela direita."}
+    - {url: https://exemplo.com/eu-outro.jpg, funcao: "meu rosto, outro ângulo."}
+  audios:
+    - {url: https://exemplo.com/minha-voz-20s.mp3, funcao: "minha voz, sotaque e ritmo. Ele fala só as linhas abaixo."}
+cena: >
+  Uma caminhada falando, uma tomada só. A Image 1 até a Image 4 mostram o apresentador, de camiseta preta.
+  Ele anda por uma feira noturna movimentada, sob lanternas de papel, e fala para a câmera. Live action, real.
+formato: Uma tomada contínua. Sem cortes.
+camera: Gimbal andando de costas na frente dele, altura do peito, a 2 m, lente 35mm.
+acao:
+  - t: "0:00-0:04"
+    texto: Ele anda em direção à câmera no meio do povo.
+    fala: {quem: Ele, diz: "Tudo o que você está vendo aqui é IA."}
+  - t: "0:04-0:08"
+    texto: Ele para, vira para a câmera e sorri. O povo continua passando atrás.
+    fala: {quem: Ele, diz: "A rua, o povo, a comida."}
+vozes:
+  Ele: a voz do Audio 1.
+audio_desc: A voz dele do Audio 1, próxima e clara. Murmúrio de feira, chapa chiando. Sem música.
+travas:
+  - Seu rosto 100% como nas referências em todos os quadros. Camiseta preta o tempo todo.
+  - Uma pessoa principal. Olha para a lente quando fala. Sem legenda. Sem placas legíveis.

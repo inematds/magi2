@@ -1,0 +1,20 @@
+# Vinheta de marca com logo e texto digitado. Image 1 = logo, Image 2 = foto do produto (ou da tela).
+modo: referencia
+via: kie
+duracao: 8
+proporcao: "16:9"
+referencias:
+  imagens:
+    - {url: https://exemplo.com/logo.png, funcao: "o logo, cores e letras exatamente como na referência."}
+    - {url: https://exemplo.com/produto.png, funcao: "o produto, com o logo na frente."}
+cena: >
+  Vinheta de marca de 8 segundos. Começa num ponto dourado único, que percorre o produto da Image 2
+  e termina no logo da Image 1.
+acao:
+  - {t: "0:00-0:03", texto: "Um ponto dourado acende no centro e desliza até o produto."}
+  - {t: "0:03-0:06", texto: "A câmera gira devagar em volta do produto, o ponto desenha uma linha de luz."}
+  - {t: "0:06-0:08", texto: 'A linha vira o logo da Image 1. Embaixo, letra por letra: "grátis no inema.club".'}
+audio_desc: Um sino suave, um whoosh curto, um impacto grave no logo.
+travas:
+  - 'O texto é exatamente "grátis no inema.club". Nenhum outro texto.'
+  - O logo não muda de cor nem de forma.

@@ -1,0 +1,25 @@
+# Diálogo com duas vozes: descreva cada voz, ponha o nome em cada fala, escreva as hesitações.
+modo: texto
+via: kie
+duracao: 15
+proporcao: "16:9"
+cena: >
+  Comédia. Dois carregadores cansados sobem um piano por uma escadaria longa de pedra até um chalé,
+  e descobrem que é a casa errada. Atuação contida.
+formato: Três planos. Cortes em 5.0 e 10.0 segundos.
+vozes:
+  Sam: cansado, sem fôlego, grave.
+  Joana: dona do chalé, voz clara e calorosa, um pouco sem graça.
+acao:
+  - t: "0:00-0:05"
+    texto: PLANO 1. Aberto. Os dois chegam ao topo, encostam o piano na porta.
+    fala: {quem: Sam, diz: "Pronto. É... é o último degrau. Chegamos."}
+  - t: "0:05-0:10"
+    texto: PLANO 2. Médio. Joana abre a porta e olha o piano.
+    fala: {quem: Joana, diz: "Ai, não... Isso não é meu. É da minha irmã. Lá em cima."}
+  - t: "0:10-0:15"
+    texto: PLANO 3. Close. Sam desce devagar até o chão; a cabeça encosta nas teclas, que soam.
+    fala: {quem: Sam, diz: "Claro que é."}
+audio_desc: As duas vozes, vento leve, as teclas do piano. Sem música.
+travas:
+  - Dois atores e a dona do chalé. Sem texto.

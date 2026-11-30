@@ -1,0 +1,37 @@
+# Nível 2 — anúncio estilo UGC a partir de 3 fotos (produto, rosto, ambiente). Suba as fotos e troque as URLs.
+modo: referencia
+via: kie
+duracao: 15
+proporcao: "9:16"
+referencias:
+  imagens:
+    - url: https://exemplo.com/produto.jpg
+      funcao: 'o pacote de café: forma, cores, rótulo cobre e as palavras "BRASA & CARVALHO" exatamente como na referência, legíveis quando ela aproxima da lente.'
+    - url: https://exemplo.com/rosto.jpg
+      funcao: a mulher, rosto, cabelo e suéter 100% como na referência.
+    - url: https://exemplo.com/cozinha.jpg
+      funcao: a cozinha, disposição, bancadas e luz da janela.
+cena: >
+  Vídeo vertical de celular que uma mulher grava na cozinha clara de manhã, mostrando o café da Image 1
+  para quem a segue. Tem que parecer 100% conteúdo real de usuário, não anúncio.
+formato: Selfie na mão. Cortes secos em 0:04, 0:08 e 0:12.
+vozes:
+  Ela: animada, natural, voz próxima de microfone de celular, sotaque brasileiro.
+acao:
+  - t: "0:00-0:01"
+    texto: Ela pega o celular da bancada. O quadro sobe tremido.
+  - t: "0:01-0:04"
+    texto: Para a câmera.
+    fala: {quem: Ela, diz: "Gente, preciso mostrar o café que eu tô viciada."}
+  - t: "0:04-0:08"
+    texto: Ela aproxima o pacote da lente, o foco ajusta, ela bate no rótulo.
+    fala: {quem: Ela, diz: "Brasa e Carvalho. Tem cheiro de chocolate, juro."}
+  - t: "0:08-0:12"
+    texto: Ela passa o café no coador. Sobe vapor. Um gole, de olhos fechados.
+  - t: "0:12-0:15"
+    texto: Para a câmera, sorrindo.
+    fala: {quem: Ela, diz: "Corre que tá acabando."}
+audio_desc: Só a voz dela, natural. Ambiente de cozinha, o café caindo, o gole. Sem música.
+travas:
+  - 'O rótulo é escrito exatamente "BRASA & CARVALHO".'
+  - Uma mulher só. Sem legenda.

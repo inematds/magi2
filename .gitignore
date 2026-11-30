@@ -5,3 +5,5 @@ __pycache__/
 *.tarefas.txt
 .env
 lote/
+CONTINUAR.md
+CONTINUAR.resultado

@@ -1,6 +1,7 @@
 # FALHAS — magi2
 
 | data | o que quebrou | menor correção | prompt \| infra |
+| 2026-11-30 | conferência do vigia `continua` dava "pronto" falso: o regex `youtu\.?be` casava com "YouTube" em "sem entrega no YouTube" | exigir `https://(www.)?(youtube.com/watch\|youtu.be/)` e checar "sem entrega" antes; testar o --confere antes de registrar | prompt |
 |---|---|---|---|
 | 2026-11-30 | `prompt_livre` saía depois das travas (LOCKS) no prompt montado | mover o bloco para logo após FORMAT + teste `test_prompt_livre_antes_das_travas` | prompt |
 | 2026-11-30 | `emendar` quebrava com clipe sem áudio (traceback do ffmpeg) e com tamanhos diferentes | silêncio `anullsrc` no clipe mudo, `scale+pad` ao tamanho do 1º, erro do ffmpeg vira mensagem | prompt |

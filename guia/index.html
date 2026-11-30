@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<!--
+  Guia (PT) do kit magi2 (MAGI-2, Sand.ai). Versões: en/ e es/. Números: seção #prova, com a fonte de cada um (FONTES.md, lido em 30/11/2026).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGI-2 — vídeo com IA por menos: o kit monta o pedido e mostra o custo</title>
+<meta name="description" content="Kit grátis do INEMA para o MAGI-2, o modelo de vídeo da Sand.ai: até 30 s em 1080p com fala, efeitos e música. Dicas de prompt, 10 pedidos prontos em português e um motor que mostra o custo antes de gastar. Ainda não testado pelo INEMA.">
+<meta property="og:title" content="MAGI-2 — vídeo com IA por menos">
+<meta property="og:description" content="Vídeo com IA custa caro. O MAGI-2 cobra ~6× menos. O kit monta o seu pedido. Grátis no inema.club, direto na internet.">
+<meta property="og:image" content="https://inematds.github.io/magi2/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/magi2/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/magi2/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/magi2/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;
+    --amb-t:#FACC15;
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --amb:#FACC15; --bad:#F0918A; --nd:#1b1b24; --ndon:#2a2410;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --amb:#a16207; --bad:#A83426; --nd:#ffffff; --ndon:#FEF9C3;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .nb{white-space:nowrap}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: grade 2×2 (título | banner ; botões | foto) */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);grid-template-areas:"top f2" "bot f1";column-gap:40px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .hero h1{letter-spacing:-.03em}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .forte{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.17rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2;align-self:start}.hero .f1{grid-area:f1;align-self:start}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .largo{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.m{max-width:760px;margin-top:22px}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;grid-template-columns:1fr;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* jeitos: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .analogia{margin-top:4px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+
+  /* diagramas animados */
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  .questao .analogia{margin-top:22px}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .contas{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+  .contas li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:6px}
+  .contas li:first-child{border-top:none;padding-top:0}
+  .contas b{font-family:Sora,sans-serif}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  .end{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.92rem;overflow-wrap:anywhere}
+
+  /* vídeos */
+  .testes{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;max-width:46em}
+  .testes li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  .testes span{display:block;color:var(--mut);font-size:.93rem;margin-top:4px}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2rem/1.05 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  .numero.nosso{border-color:var(--fill)}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.95rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:30px;padding-top:34px;padding-bottom:48px}
+    .publicos,.duas{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .lead{margin-top:16px}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções">
+    <a href="#jeitos">3 jeitos</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a class="on" href="./" aria-current="true">PT</a>
+    <a href="en/">EN</a>
+    <a href="es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="forte">MAGI-2</span> <span class="esp">Kit de vídeo com IA</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Vídeo com IA custa caro.</span> <span class="l">O MAGI-2 cobra ~6× menos.</span> <span class="l"><em>O kit monta o seu pedido.</em></span></span>
+    </h1>
+    <p class="lead">Pare de queimar crédito em vídeo que sai errado. O <span class="nb">MAGI-2</span>, da Sand.ai, faz até 30 segundos em alta definição com fala, efeitos e música juntos. O kit escreve o pedido certo em português e mostra quanto vai custar antes de você gastar. Os números vêm da Sand.ai e de testes publicados.</p>
+  </div>
+  <figure class="f2"><img src="assets/banner.jpg" alt="MAGI-2: vídeo com IA por menos, o prompt certo antes de gastar" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copiar o pedido e começar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#importantes">Onde ele falha</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit grátis e aberto. Sem programar: você cola um pedido na sua IA.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Para gerar, uma conta paga num serviço com o MAGI-2: ~US$ 0,09 por segundo de vídeo (preço de terceiros, lido em 30/11/2026).</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ainda não testado pelo INEMA: o primeiro vídeo espera o acesso ao serviço.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="assets/hero.jpg" alt="Câmera de cinema e claquete numa mesa escura, diante de uma tela com uma cena de filme e uma onda de som dourada" width="1100" height="733"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">Em uma frase</p>
+  <p class="frase"><strong>Você quer vídeo com IA, com fala e música, sem pagar o preço dos modelos mais caros e sem queimar crédito em tentativa errada.</strong> Este kit gratuito junta o que se sabe do MAGI-2, o modelo de vídeo da Sand.ai lançado em novembro de 2026, em três partes:</p>
+  <ul class="tres-j">
+    <li><b>as dicas de prompt</b>: como escrever o pedido e onde o modelo falha;</li>
+    <li><b>10 pedidos prontos</b>, com as falas já em português;</li>
+    <li><b>o motor</b>: um programa que monta o pedido, confere os limites do modelo e mostra o custo antes de enviar.</li>
+  </ul>
+  <p class="mut">Baseado no <a href="https://sand.ai/blog/magi-2/" target="_blank" rel="noopener">blog oficial da Sand.ai</a> e em testes publicados. O kit não é oficial da Sand.ai e ainda não foi testado pelo INEMA.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quem</p>
+  <h2>É para você se…</h2>
+  <div class="publicos">
+    <article class="pub"><img class="quem-img" src="assets/quem-reels.jpg" alt="Mulher monta um vídeo vertical no notebook, com o celular num tripé ao lado" loading="lazy" width="760" height="507">
+      <h3>Você faz reels e shorts</h3>
+      <p>Quer abertura com texto animado ou uma cena com duas pessoas conversando, sem câmera nem elenco. O texto que deve aparecer na tela vai entre aspas e sai escrito como está.</p>
+      <p class="usa">Usa: <b>motion graphics e diálogo com duas vozes</b></p></article>
+    <article class="pub"><img class="quem-img" src="assets/quem-series.jpg" alt="Homem desenha um personagem num caderno, ao lado de um monitor com quadros de um desenho" loading="lazy" width="760" height="507">
+      <h3>Você conta histórias com personagens</h3>
+      <p>Quer o mesmo personagem em vários planos, episódio após episódio. A folha de personagem (frente, costas e rosto) segura o visual, e o pedido curto deixa o modelo escolher os cortes.</p>
+      <p class="usa">Usa: <b>personagem falando, cena com elenco, pedido curto</b></p></article>
+    <article class="pub"><img class="quem-img" src="assets/quem-marca.jpg" alt="Dona de uma pequena loja fotografa o frasco do seu produto no balcão" loading="lazy" width="760" height="507">
+      <h3>Você tem um produto ou uma marca</h3>
+      <p>Quer um anúncio com cara de vídeo de cliente ou uma vinheta com o seu logo. A foto do produto vai junto: só descrever o rótulo não basta.</p>
+      <p class="usa">Usa: <b>anúncio a partir de fotos e vinheta de marca</b></p></article>
+    <article class="pub"><img class="quem-img" src="assets/quem-editar.jpg" alt="Jovem grava a si mesmo com o celular parado num tripé, num quarto com luz âmbar" loading="lazy" width="760" height="507">
+      <h3>Você quer mexer no seu próprio vídeo</h3>
+      <p>Quer acrescentar algo a um vídeo que gravou, passar os seus gestos para um personagem ou aparecer com o seu rosto e a sua voz, em clipes curtos.</p>
+      <p class="usa">Usa: <b>editar vídeo, copiar gestos, você em clipes</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo"><img src="assets/banner-grade.jpg" alt="Vídeo com IA por menos: o que é, para quem, como funciona, os 3 jeitos, quanto custa e onde falha" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Como funciona</p>
+  <h2>Da ideia ao vídeo, em 7 passos</h2>
+  <p class="sub">Você trabalha nos passos 1, 4 e 5. A sua IA escreve o pedido e o programa do kit faz as contas. Só o passo 5 gasta dinheiro.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Tenha a ideia em uma frase</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Escreve a ideia e separa o que tiver: fotos, um vídeo seu, a sua voz.</p></div>
+      <p class="porque"><span>Por quê</span>O modelo gera imagem e som de uma vez. O que não está no pedido, ele inventa.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>A IA escreve o pedido</h3></header>
+      <div class="quem"><span class="tag ia">A IA</span><p>Parte de um dos 10 pedidos prontos e das dicas, com as falas já em português, e diz se a ideia cai num caso em que o MAGI-2 falha.</p></div>
+      <p class="porque"><span>Por quê</span>A ordem das partes do pedido, as aspas nas falas e a descrição de cada voz mudam o resultado.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Confira o custo sem gastar</h3></header>
+      <div class="quem"><span class="tag prog">O programa</span><p>Monta o pedido, confere a duração (4 a 30 s), o formato da tela e o número de referências, e mostra o custo de uma tentativa e de duas.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Lê os avisos, como "falas demais para o tempo" ou "rosto real longo demais".</p></div>
+      <p class="porque"><span>Por quê</span>Só existe alta definição. Não há rascunho barato: cada tentativa paga o preço cheio.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Suba as referências</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Coloca as fotos, os vídeos e a voz num endereço público, um link que qualquer pessoa abre.</p></div>
+      <p class="porque"><span>Por quê</span>O serviço que gera o vídeo não lê arquivos do seu computador.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">5</span><h3>Envie com o seu sim</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Diz sim ao custo mostrado.</p></div>
+      <div class="quem"><span class="tag prog">O programa</span><p>Envia, espera até 30 minutos e baixa o vídeo.</p></div>
+      <p class="porque"><span>Por quê</span>Nada sai do seu computador sem o sim. Este é o único passo que gasta.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">6</span><h3>Revise imagem e som</h3></header>
+      <div class="quem"><span class="tag prog">O programa</span><p>Monta uma folha com 6 quadros, do começo ao fim do vídeo.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Confere rosto e texto na folha e ouve o áudio com fone.</p></div>
+      <p class="porque"><span>Por quê</span>Eco, voz trocada e fala cortada no fim só aparecem no ouvido.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">7</span><h3>Emende, se for o seu rosto</h3></header>
+      <div class="quem"><span class="tag prog">O programa</span><p>Junta vários clipes curtos num vídeo só, com o som.</p></div>
+      <p class="porque"><span>Por quê</span>Num teste publicado, o rosto real foi mudando ao longo de 30 s seguidos. Clipes de 5 a 10 s seguram melhor.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== OS 3 JEITOS ========== -->
+<section id="jeitos"><div class="wrap">
+  <p class="kicker">Os 3 jeitos</p>
+  <h2>Três jeitos de pedir um vídeo ao MAGI-2</h2>
+  <p class="sub">O modelo aceita três tipos de pedido. Os 10 pedidos prontos do kit cobrem os três, e o programa confere as regras de cada um antes de enviar.</p>
+  <div class="jeitos-l">
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Só texto</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama do pedido só com texto: você descreve a cena, o programa monta as partes, confere duração e custo, e sai o vídeo com som">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">nenhum arquivo seu</text>
+<text class="lb" x="46" y="210">nada foi enviado ainda</text>
+<text class="lb" x="46" y="322">com o seu sim</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Você descreve a cena</text><text class="s" x="16" y="43">onde, estilo, o que se diz</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · O pedido em partes</text><text class="s" x="16" y="43">cena, câmera, vozes, ação, som</text></g>
+<g class="nd wait" data-dwell="3000" data-checks="duração 15 s ✓|formato 16:9 ✓|custo ~US$ 1,32 ✓" data-pref="confere:" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Confere antes de gastar</text><text class="s" x="16" y="43">limites do modelo e custo</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Vídeo com som</text><text class="s" x="16" y="43">imagem, fala e música juntas</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Jeito 1</p>
+      <h3>Só texto</h3>
+      <p class="bom">Para quando você não tem nenhuma imagem e o visual pode ser inventado.</p>
+      <p>Você descreve a cena, a câmera, as vozes e o que acontece segundo a segundo. Serve para abertura com texto animado e para diálogo entre personagens descritos no texto: num teste publicado, um elefante descrito só em palavras continuou o mesmo em 12 planos.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> encomendar um bolo só pela descrição ("dois andares, cobertura de chocolate, escrito Parabéns Ana"). Quanto mais claro o pedido, menos surpresa na entrega.</p>
+      <ul class="chips"><li>pedidos prontos: 1 e 8</li><li>4 a 30 s</li><li>6 formatos de tela</li></ul>
+      <p class="origem">Pedidos 1 (motion graphics) e 8 (diálogo com duas vozes) do kit.</p>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>A partir de uma imagem</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama do pedido a partir de uma imagem: você escolhe o quadro inicial, escreve o que acontece, o programa confere o link e o custo, e a imagem ganha movimento e voz">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">e o quadro final, se quiser</text>
+<text class="lb" x="46" y="210">o formato segue a imagem</text>
+<text class="lb" x="46" y="322">com o seu sim</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Você escolhe a imagem</text><text class="s" x="16" y="43">o primeiro quadro do vídeo</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Escreve o que acontece</text><text class="s" x="16" y="43">a fala, o gesto, a câmera</text></g>
+<g class="nd wait" data-dwell="3000" data-checks="link público ✓|duração 10 s ✓|custo ~US$ 0,88 ✓" data-pref="confere:" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Confere antes de gastar</text><text class="s" x="16" y="43">link, limites e custo</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · A imagem ganha vida</text><text class="s" x="16" y="43">movimento, voz e boca sincronizada</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Jeito 2</p>
+      <h3>A partir de uma imagem</h3>
+      <p class="bom">Para quando você já tem o quadro de abertura e quer que ele se mexa e fale.</p>
+      <p>Você manda uma imagem como primeiro quadro (e, se quiser, uma como último) e escreve o que acontece entre os dois. O formato da tela segue a imagem. É o caminho do personagem falando para a câmera, com a boca acompanhando a fala.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> o animador recebe o desenho do primeiro quadro e o roteiro da cena, e desenha o resto a partir dali. O começo fica do jeito que você mandou.</p>
+      <ul class="chips"><li>pedido pronto: 3</li><li>1 imagem de início</li><li>imagem final opcional</li></ul>
+      <p class="origem">Pedido 3 (personagem falando) do kit.</p>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Com referências</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama do pedido com referências: você junta até 20 arquivos, dá uma função a cada um, o programa confere os limites e o custo, e sai a cena com o seu elenco">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">a ordem de envio é a numeração</text>
+<text class="falha" x="46" y="210">não mistura com quadro inicial</text>
+<text class="lb" x="46" y="322">com o seu sim</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Você junta os arquivos</text><text class="s" x="16" y="43">até 10 imagens, 5 vídeos, 5 áudios</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Uma função para cada</text><text class="s" x="16" y="43">Image 1: rosto · Audio 1: voz</text></g>
+<g class="nd wait" data-dwell="3000" data-checks="20 no máximo ✓|links públicos ✓|custo ~US$ 1,32 ✓" data-pref="confere:" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Confere antes de gastar</text><text class="s" x="16" y="43">limites, links e custo</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · A cena com o seu elenco</text><text class="s" x="16" y="43">rosto, produto e voz mantidos</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Jeito 3</p>
+      <h3>Com referências</h3>
+      <p class="bom">Para quando o vídeo precisa do seu produto, do seu rosto, da sua voz ou de um vídeo que você gravou.</p>
+      <p>Você manda até 20 arquivos e diz a função de cada um ("Image 1: o rosto", "Video 1: os gestos"). É o jeito mais usado do kit: anúncio com o produto, editar o seu vídeo, passar os seus gestos para um personagem, cena com vários personagens, vinheta com logo.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> levar ao cabeleireiro a foto do corte que você quer. Uma foto para cada coisa ("este corte", "esta cor"), em vez de tentar explicar com palavras.</p>
+      <ul class="chips"><li>pedidos prontos: 2, 4, 5, 6, 7, 9 e 10</li><li>até 20 referências</li><li>uma função por arquivo</li></ul>
+      <p class="origem">A maioria dos pedidos do kit. O pedido 10 mostra o atalho do blog oficial: só referências e três momentos da história, e o modelo escolhe os cortes sozinho.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>Só texto</th><th>A partir de uma imagem</th><th>Com referências</th></tr></thead>
+    <tbody>
+      <tr><th>Você entrega</th><td>só a descrição</td><td>1 imagem de início (e uma de fim, se quiser)</td><td>até 20 arquivos: imagens, vídeos e áudios</td></tr>
+      <tr><th>Bom para</th><td>texto animado, diálogo, personagem descrito</td><td>personagem falando para a câmera</td><td>produto, marca, seu vídeo, seu rosto, elenco</td></tr>
+      <tr><th>Pedidos prontos</th><td>1 e 8</td><td>3</td><td>2, 4, 5, 6, 7, 9 e 10</td></tr>
+      <tr><th>Cuidado</th><td>o visual é inventado</td><td>o formato da tela segue a imagem</td><td>não dá para misturar com quadro inicial ou final</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Questões importantes</p>
+  <h2>Quatro perguntas antes de gastar o primeiro crédito</h2>
+
+  <div class="questao" id="portugues">
+  <h3 class="q-tit"><span>1</span>Funciona em português?</h3>
+  <p class="sub">Ainda não se sabe, e é o primeiro teste que o INEMA vai fazer quando tiver acesso ao serviço. O que existe hoje é um aviso do próprio fabricante.</p>
+  <figure class="largo m"><img src="assets/q-portugues.jpg" alt="Microfone de estúdio e fone de ouvido diante de uma tela com uma onda sonora dourada" loading="lazy" width="760" height="507"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>O que o blog oficial diz</h3>
+      <p>O modelo base traduzia e falava em outra língua sem ajuda. Depois do ajuste fino (o treino final que deixa o modelo pronto para uso), a Sand.ai diz que isso ficou "visivelmente mais difícil de obter".</p>
+    </div>
+    <div class="bloco">
+      <h3>O que o kit faz</h3>
+      <p>Os 10 pedidos já vêm com as falas escritas em português, entre aspas, com o nome de quem fala. Nunca peça para o modelo traduzir. Os nomes das partes do pedido ficam em inglês, como o modelo e as fontes usam.</p>
+      <p class="medido">Ainda não testado em português pelo INEMA.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> o dublador lê o que está no roteiro. Se você entrega o roteiro em inglês e pede para ele traduzir de cabeça na hora da gravação, sai pior.</p>
+  </div>
+
+  <div class="questao" id="rosto">
+  <h3 class="q-tit"><span>2</span>Serve para o meu rosto?</h3>
+  <p class="sub">Serve com cuidado. No teste publicado mais difícil, o autor tentou 30 segundos seguidos com o próprio rosto e a própria voz, e o MAGI-2 perdeu para o Seedance 2.5.</p>
+  <figure class="largo m"><img src="assets/q-rosto.jpg" alt="Quatro fotos do rosto de uma mesma pessoa, de ângulos diferentes, presas num quadro escuro" loading="lazy" width="760" height="507"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>O que deu errado no teste</h3>
+      <p>Ao longo dos 30 segundos o rosto foi ficando menos parecido, e os efeitos sonoros saíram ruins. O conselho do próprio autor: clipes de 5 a 10 segundos, emendados.</p>
+    </div>
+    <div class="bloco">
+      <h3>O que o kit faz</h3>
+      <p>O pedido 7 faz clipes de 8 segundos, com 4 fotos suas (frente, esquerda, direita e mais uma, com a mesma roupa) e uns 20 segundos da sua voz sem música por baixo. O programa avisa quando o rosto real passa de 10 segundos e junta os clipes no fim.</p>
+      <p class="medido">Use só o seu rosto e a sua voz, ou de quem autorizou.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> um desenhista copiando o seu rosto. Em cinco minutos, olhando para você, sai parecido. Desenhando meia hora sem levantar os olhos, os traços vão escorregando.</p>
+  </div>
+
+  <div class="questao" id="custo">
+  <h3 class="q-tit"><span>3</span>Quanto custa de verdade?</h3>
+  <p class="sub">O preço por segundo é baixo, mas só existe alta definição: não há rascunho barato, e cada tentativa paga o preço cheio. O que pesa é quantas vezes você refaz.</p>
+  <figure class="largo m"><img src="assets/q-custo.jpg" alt="Mão contando moedas ao lado de um cronômetro e de uma claquete de cinema" loading="lazy" width="760" height="507"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>As contas de uma tentativa</h3>
+      <ul class="contas">
+        <li><span>clipe de 8 s</span><b>~US$ 0,70</b></li>
+        <li><span>vídeo de 15 s</span><b>~US$ 1,32</b></li>
+        <li><span>vídeo de 30 s</span><b>US$ 2,40 a 2,64</b></li>
+      </ul>
+      <p class="mut">A US$ 0,088 por segundo (kie.ai) ou ~US$ 0,08 (Sand.ai), preços de terceiros lidos em 30/11/2026.</p>
+    </div>
+    <div class="bloco">
+      <h3>As refações</h3>
+      <p>O programa mostra o custo de uma tentativa e o de duas, porque refazer é comum. Teste com 8 a 10 segundos e só vá a 30 quando o visual estiver certo.</p>
+      <p class="mut">Num teste publicado, o Seedance precisou de mais que o dobro de tentativas; contando tudo, o MAGI-2 saiu cerca de 15 vezes mais barato nas contas do autor. Foi uma geração por teste, não uma média.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> foto no tempo do filme. Cada clique custava, então a gente enquadrava antes de apertar.</p>
+  </div>
+
+  <div class="questao" id="preco">
+  <h3 class="q-tit"><span>4</span>E se a fonte mudar o preço?</h3>
+  <p class="sub">Pode mudar, e o kit não esconde isso. Em 30/11/2026, o preço do kie.ai vinha de uma fonte de terceiros marcada como não verificada, a página de preço do kie.ai não abria, e um site dizia em 25/11 que a recarga do serviço oficial da Sand.ai ainda não estava aberta.</p>
+  <figure class="largo m"><img src="assets/q-preco.jpg" alt="Etiqueta de preço em branco pendurada diante de uma tela com um gráfico que sobe e desce" loading="lazy" width="760" height="507"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>O que o kit faz</h3>
+      <p>O preço por segundo fica num lugar só do programa: quem atualiza muda um número e todos os custos acompanham. Toda conta deste guia traz a fonte e a data.</p>
+    </div>
+    <div class="bloco">
+      <h3>O que você faz</h3>
+      <p>Antes do primeiro envio, confira o preço na página do serviço que você usa. O programa fala hoje com o kie.ai. O caminho oficial da Sand.ai está preparado, mas recusa o envio até alguém completar o endereço dele.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> a placa do posto de gasolina. O kit mostra o preço que viu e o dia em que viu; antes de abastecer, olhe a bomba.</p>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE INSTALAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de instalar</p>
+  <h2>O que você precisa ter, e o que o kit não promete</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Você precisa de</h3>
+      <ul class="lista sim">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>O Claude Code ou o Codex.</strong><span>São IAs que mexem em arquivos e rodam programas no seu computador, sempre pedindo licença. Elas escrevem o pedido com você.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Uma conta com crédito num serviço que tenha o MAGI-2.</strong><span>O programa usa a API dele, o acesso que os programas usam, pago por segundo de vídeo. Hoje o kit fala com o kie.ai.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Links públicos para as suas fotos, vídeos e voz.</strong><span>Só nos jeitos 2 e 3. O serviço não lê arquivos do seu computador.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Um fone de ouvido.</strong><span>O som vem junto com o vídeo, e só o ouvido pega eco ou voz trocada.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O kit não promete</h3>
+      <ul class="lista">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Resultado testado.</strong><span>O INEMA ainda não gerou nenhum vídeo com o MAGI-2, nem em português.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>O preço de hoje amanhã.</strong><span>São preços de terceiros, lidos em 30/11/2026.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Bons resultados onde o modelo falha.</strong><span>Ação extremamente rápida, desenho 2D em plano aberto, som com muitas camadas e o seu rosto em 30 s seguidos. Os três primeiros a própria Sand.ai admite.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Ser oficial.</strong><span>O kit é do INEMA, não da Sand.ai.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Na prática</p>
+  <h2>Para começar, cole este pedido na sua IA</h2>
+  <ol class="tres">
+    <li><p>Abra o <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> ou o <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> numa pasta sua.</p></li>
+    <li><p>Cole o pedido, trocando a frase entre aspas pela sua ideia e dizendo quais arquivos você tem.</p></li>
+    <li><p>A IA diz se o MAGI-2 serve para a ideia, escreve o pedido e mostra o custo. Diga sim só quando o custo fizer sentido.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+    </div>
+<pre id="pedidoTxt">Leia https://github.com/inematds/magi2 (README, PROMPTS.md, FONTES.md e a pasta modelos/).
+Minha ideia de vídeo: "&lt;uma frase&gt;". Meus arquivos: &lt;fotos, vídeos, voz&gt;.
+1. Me diga, em linguagem simples, se o MAGI-2 serve para essa ideia ou se é um dos casos em que ele falha.
+2. Se servir, escreva o pedido em YAML no formato dos modelos, com as falas em português.
+3. Rode "python3 magi2.py pedido" e me mostre o prompt e o custo.
+Não envie nada para a API antes do meu sim.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia as <a href="https://github.com/inematds/magi2/blob/main/PROMPTS.md" target="_blank" rel="noopener">dicas de prompt</a> e o que se sabe do modelo, com a fonte de cada número, em <a href="https://github.com/inematds/magi2/blob/main/FONTES.md" target="_blank" rel="noopener">FONTES</a>. Não há versão online do kit. As dicas e os pedidos também servem para colar em apps que já têm o MAGI-2, como o Higgsfield.</p></div>
+    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador. O kit é um repositório aberto no GitHub, e a sua IA baixa e prepara tudo com o seu sim:</p><p class="end"><a href="https://github.com/inematds/magi2" target="_blank" rel="noopener">https://github.com/inematds/magi2</a></p></div>
+    <div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos, os campos do pedido, os testes e os arquivos estão no <a href="https://github.com/inematds/magi2#instala%C3%A7%C3%A3o-t%C3%A9cnica" target="_blank" rel="noopener">README, na instalação técnica</a>. Para montar o programa do zero, passo a passo: <a href="https://github.com/inematds/magi2/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VÍDEOS ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Vídeos</p>
+  <h2>O vídeo deste kit está a caminho</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="sub">Enquanto ele não sai, estes são os dois testes publicados em que o kit se baseia (em inglês, patrocinados, uma geração por teste):</p>
+  <ul class="testes">
+    <li><a href="https://www.youtube.com/watch?v=vcrudqu67e8" target="_blank" rel="noopener">Comparação às cegas em 7 níveis, MAGI-2 contra Seedance 2.5</a><span>Ganhou nos níveis 1 a 6 e perdeu feio no 7, o rosto real em 30 s.</span></li>
+    <li><a href="https://www.youtube.com/watch?v=WNUfCMaKJuc" target="_blank" rel="noopener">11 testes: ação, diálogo, personagem e vinheta</a><span>Diálogo bom quando cada voz é descrita; massinha e velocidade para o Seedance.</span></li>
+  </ul>
+</div></section>
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p>
+  <h2>Os números, e quem mediu cada um</h2>
+  <div class="numeros">
+    <div class="numero"><b>30 s</b><span>de vídeo por pedido, em 1080p e 25 quadros por segundo, com imagem e som gerados juntos. Fonte: blog da Sand.ai.</span></div>
+    <div class="numero"><b>20</b><span>referências por pedido: 10 imagens, 5 vídeos e 5 áudios. Fonte: blog da Sand.ai.</span></div>
+    <div class="numero"><b>US$ 12,20</b><span>contra US$ 67,99 do Seedance 2.5 nos mesmos 7 testes (cerca de 5,6 vezes menos). Fonte: guia de teste patrocinado pelo Higgsfield.</span></div>
+    <div class="numero nosso"><b>24 de 24</b><span>testes do programa do kit passam, sem internet e sem chave. Medido pelo INEMA em 30/11/2026.</span></div>
+  </div>
+  <p class="sub">Só o último número foi medido pelo INEMA, e ele mede o programa, não os vídeos. Os outros vêm da Sand.ai e de testes publicados por terceiros (patrocinados, uma geração por teste), lidos em 30/11/2026. O preço de US$ 0,088 por segundo vem de uma alteração pública num projeto aberto (<a href="https://github.com/l-portet/higgsfree/pull/30" target="_blank" rel="noopener">higgsfree #30</a>), marcada como não verificada.</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Perguntas</p>
+  <h2>Perguntas antes de começar</h2>
+  <div class="faq">
+    <details><summary>Preciso programar?</summary><p>Não. Você cola o pedido e a sua IA escreve o pedido do vídeo, roda o programa e mostra o custo. Você só diz sim ou não.</p></details>
+    <details><summary>O kit custa alguma coisa?</summary><p>O kit é grátis e aberto. O que custa é o vídeo, pago ao serviço que gera, por segundo. Conferir o pedido e o custo não gasta nada.</p></details>
+    <details><summary>É da Sand.ai?</summary><p>Não. É um kit do INEMA, feito a partir do blog oficial da Sand.ai e de testes publicados por terceiros.</p></details>
+    <details><summary>Dá para usar sem o programa, num app?</summary><p>Sim. As dicas e os pedidos servem para qualquer lugar que aceite o texto do pedido, como os apps que já têm o MAGI-2. O programa só serve para enviar pelo serviço pago por segundo.</p></details>
+    <details><summary>Por que não pedir 30 segundos direto?</summary><p>Porque cada tentativa paga o preço cheio. Acerte o visual com 8 a 10 segundos e só depois vá para 30. Com o seu rosto, fique nos clipes curtos.</p></details>
+    <details><summary>O MAGI-2 é aberto?</summary><p>Ainda não. A Sand.ai prometeu abrir o modelo e publicar um relatório técnico; em 30/11/2026 isso ainda não tinha saído.</p></details>
+    <details><summary>Quando o INEMA vai testar?</summary><p>Quando houver acesso ao serviço. O primeiro teste é a fala em português; o resultado entra neste guia.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>E você: que vídeo faria hoje se cada segundo custasse menos de 10 centavos de dólar?</h2>
+  <p>Venha contar e ver outros kits grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>magi2 · kit do INEMA para o MAGI-2</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/magi2" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
+<script>
+(function(){
+  var K='magi2-theme', b=document.body, t=document.getElementById('tema');
+  var L={claro:'Tema claro', escuro:'Tema escuro', ok:'Copiado', aviso:'Pedido copiado.', falhou:'Selecione o texto e copie'};
+  function rot(){ t.textContent = b.classList.contains('light') ? L.escuro : L.claro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=L.ok; av.textContent=L.aviso; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=L.falhou; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* Diagramas: um único loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOVE=650, PAUSA_FIM=1600;
+  var LBL={pausar:'Pausar',repetir:'Repetir'};
+  var diags=[].slice.call(document.querySelectorAll('[data-diag]')).map(function(el){
+    var svg=el.querySelector('svg'),nds=[].slice.call(svg.querySelectorAll('.nd')),tok=svg.querySelector('.tok'),ring=svg.querySelector('.ring'),ping=svg.querySelector('[data-ping]'),btn=el.querySelector('[data-btn]');
+    var pts=nds.map(function(n){var m=/translate\(([\d.]+),([\d.]+)\)/.exec(n.getAttribute('transform'));return{x:+m[1],y:+m[2]+28,dw:+(n.getAttribute('data-dwell')||900),ck:(n.getAttribute('data-checks')||'').split('|').filter(Boolean),pref:n.getAttribute('data-pref')||''}});
+    var tl=[],acc=0;pts.forEach(function(p,i){if(i>0){tl.push({k:'m',a:i-1,b:i,t0:acc,t1:acc+MOVE});acc+=MOVE}tl.push({k:'d',i:i,t0:acc,t1:acc+p.dw});acc+=p.dw});
+    var d={el:el,nds:nds,tok:tok,ring:ring,ping:ping,btn:btn,pts:pts,tl:tl,total:acc+PAUSA_FIM,t:0,vis:false,play:!reduz,fim:false};
+    btn.onclick=function(){if(d.fim||reduz){d.t=0;d.fim=false;d.play=true}else d.play=!d.play;btn.textContent=d.play?LBL.pausar:LBL.repetir;if(reduz&&d.play)reduzFinal(d,true);kick()};
+    if(reduz){btn.textContent=LBL.repetir;reduzFinal(d)}else desenha(d,0);
+    return d});
+  function reduzFinal(d,toca){if(toca){d.play=true;return}var p=d.pts[d.pts.length-1];d.nds.forEach(function(n){n.classList.add('on')});d.tok.setAttribute('cx',p.x);d.tok.setAttribute('cy',p.y);d.ping.textContent='';d.play=false}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function desenha(d,t){
+    var seg=null;for(var i=0;i<d.tl.length;i++){if(t>=d.tl[i].t0&&t<d.tl[i].t1){seg=d.tl[i];break}}
+    var x,y,ativo,txt='',anel=0;
+    if(!seg){var p=d.pts[d.pts.length-1];x=p.x;y=p.y;ativo=d.pts.length-1}
+    else if(seg.k==='m'){var a=d.pts[seg.a],b=d.pts[seg.b],f=ease((t-seg.t0)/(seg.t1-seg.t0));x=a.x;y=a.y+(b.y-a.y)*f;ativo=seg.a}
+    else{var q=d.pts[seg.i];x=q.x;y=q.y;ativo=seg.i;if(q.ck.length){var fr=(t-seg.t0)/(seg.t1-seg.t0),k=Math.min(q.ck.length-1,Math.floor(fr*q.ck.length));txt=q.pref+' '+q.ck[k];anel=(fr*q.ck.length)%1}}
+    d.nds.forEach(function(n,j){n.classList.toggle('on',j<=ativo)});
+    d.tok.setAttribute('cx',x);d.tok.setAttribute('cy',y);
+    d.ring.setAttribute('cx',x);d.ring.setAttribute('cy',y);d.ring.setAttribute('r',10+anel*22);d.ring.style.opacity=anel?(1-anel)*.8:0;
+    d.ping.textContent=txt;
+  }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){diags.forEach(function(d){if(d.el===e.target)d.vis=e.isIntersecting})});kick()},{threshold:.15}):null;
+  diags.forEach(function(d){if(io)io.observe(d.el);else d.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&diags.some(function(d){return d.vis&&d.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult);ult=now;var algum=false;
+    diags.forEach(function(d){if(!d.vis||!d.play)return;algum=true;d.t+=dt;if(d.t>=d.total){d.t=0}desenha(d,d.t)});
+    if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

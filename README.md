@@ -57,7 +57,7 @@ Quem faz: 🧠 você · ⚙️ script · 🤖 Claude Code/Codex
 ## Instalação técnica
 
 ### Pré-requisitos
-- Python 3.10+ (testado no 3.12.3) com PyYAML (`python3 -m pip install --user pyyaml`).
+- Python 3.10+ (testado no 3.12.3) com PyYAML (`sudo apt install python3-yaml` ou `python3 -m pip install --user --break-system-packages pyyaml`).
 - ffmpeg/ffprobe (testado no 6.1.1), para `revisar` e `emendar`.
 - Para enviar: uma chave de API num serviço com o MAGI-2. Hoje o motor fala com o **kie.ai** (`KIE_API_KEY`).
   A via oficial **Sand.ai** (`--via sand`) está preparada, mas recusa o envio até alguém preencher o endpoint (PLAYBOOK, passo 9).
@@ -65,7 +65,7 @@ Quem faz: 🧠 você · ⚙️ script · 🤖 Claude Code/Codex
 ### Instalar
 ```bash
 git clone https://github.com/inematds/magi2 && cd magi2
-python3 -m unittest discover -s tests      # 29 testes, sem rede e sem chave
+python3 -m unittest discover -s tests      # 30 testes, sem rede e sem chave
 python3 magi2.py pedido modelos/01-motion-graphics.yaml
 ```
 

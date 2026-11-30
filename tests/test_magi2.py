@@ -105,6 +105,10 @@ class TestValidar(unittest.TestCase):
                 magi2.validar({"modo": "referencia", "duracao": 8, "referencias": {"imagens": [{"url": u}]}})
         self.assertTrue(magi2.url_publica("https://exemplo.com/a.png"))
 
+    def test_prompt_longo_demais(self):
+        with self.assertRaises(magi2.ErroPedido):
+            magi2.validar({"modo": "texto", "duracao": 8, "cena": "x" * 15001})
+
     def test_via_invalida(self):
         with self.assertRaises(magi2.ErroPedido):
             magi2._via(None, {"via": "xyz"})

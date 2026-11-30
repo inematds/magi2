@@ -139,6 +139,9 @@ def validar(p: dict) -> list[str]:
             fim = _seg(t.split("-")[-1])
             if fim > dur:
                 raise ErroPedido(f"ação '{t}' passa da duração ({dur} s)")
+    tam = len(montar(p))
+    if tam > 15000:
+        raise ErroPedido(f"prompt com {tam} caracteres; o limite do MAGI-2 é 15.000")
     if dur > 10 and p.get("rosto_real"):
         avisos.append("rosto real em mais de 10 s: o rosto tende a mudar; prefira clipes de 5–10 s e `emendar`")
     return avisos

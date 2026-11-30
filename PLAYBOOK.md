@@ -58,7 +58,7 @@ magi2/
 │   ├── 09-vinheta-marca.yaml       logo + texto digitado
 │   ├── 10-prompt-curto.yaml        só referências e 3 momentos
 │   └── folha-personagem.md         como gerar a folha e o cenário de referência
-├── tests/test_magi2.py   28 testes, sem rede e sem chave
+├── tests/test_magi2.py   29 testes, sem rede e sem chave
 ├── PROMPTS.md            como escrever o prompt (as dicas)
 ├── FONTES.md             o que se sabe do modelo e de onde veio
 ├── PLAYBOOK.md           este arquivo
@@ -91,15 +91,15 @@ done
 PyYAML (escolha um; no Ubuntu 24.04 o `pip install --user` é bloqueado pelo sistema):
 ```bash
 sudo apt install python3-yaml                                   # Ubuntu/Debian
-# ou, num ambiente só do projeto:
-python3 -m venv .venv && .venv/bin/pip install pyyaml && alias python3="$PWD/.venv/bin/python3"
+# ou, sem sudo, num ambiente só do projeto (repita o "source" a cada terminal novo):
+python3 -m venv .venv && .venv/bin/pip install pyyaml && source .venv/bin/activate
 # macOS com Homebrew: python3 -m pip install pyyaml
 ```
 Conferência:
 ```bash
 python3 -c "import yaml; print('yaml ok')" && ffmpeg -version | head -1 && ffmpeg -hide_banner -filters | grep -c drawtext
 ```
-→ `yaml ok`, uma linha `ffmpeg version ...` e `1`. Se o último número for `0`, o `revisar` funciona, só sem o tempo escrito em cada quadro.
+→ `yaml ok`, uma linha `ffmpeg version ...` e `1`. O `drawtext` é o filtro do ffmpeg que escreve texto no quadro; se o último número for `0`, o `revisar` funciona, só sem o tempo escrito em cada quadro.
 
 ### Passo 2 — O motor · 🤖 ou já baixado no passo 1
 Objetivo: entender o `magi2.py` (~480 linhas, só biblioteca padrão + PyYAML).
@@ -117,12 +117,34 @@ O que importa dentro dele:
 ```
 
 Prompt para construir com agente, se preferir escrever do zero (com `PROMPTS.md` e `FONTES.md` já na pasta, passo 1):
-> Crie `magi2.py` em Python só com biblioteca padrão + PyYAML. Subcomandos `montar`, `pedido`, `enviar --sim`, `status`, `revisar`, `emendar`. Leia um pedido YAML com os campos de `modelos/01-motion-graphics.yaml`. Valide os limites do MAGI-2 listados em `FONTES.md`. Monte o prompt na ordem de blocos de `PROMPTS.md`. Nunca envie nada sem `--sim`. Chave só do ambiente (`KIE_API_KEY`), nunca impressa. `--via` aceita só `kie` e `sand`. Use `createTask` e `recordInfo` do kie. `revisar` faz uma folha de 6 quadros com ffmpeg; `emendar` junta clipes a 25 fps no tamanho do primeiro, pondo silêncio no clipe sem áudio. Faça passar `tests/test_magi2.py`.
+> Crie `magi2.py` em Python só com biblioteca padrão + PyYAML. Subcomandos `montar`, `pedido`, `enviar --sim`, `status`, `revisar`, `emendar`. Leia um pedido YAML com os campos da tabela do passo 3 do PLAYBOOK.md (exemplos em `modelos/`). Valide os limites do MAGI-2 listados em `FONTES.md`. Monte o prompt na ordem de blocos de `PROMPTS.md`. Nunca envie nada sem `--sim`. Chave só do ambiente (`KIE_API_KEY`), nunca impressa. `--via` aceita só `kie` e `sand`. Use `createTask` e `recordInfo` do kie. `revisar` faz uma folha de 6 quadros com ffmpeg; `emendar` junta clipes a 25 fps no tamanho do primeiro, pondo silêncio no clipe sem áudio. Faça passar `tests/test_magi2.py`.
 
 Conferência: `python3 magi2.py --versao` → `magi2 1.1.0`.
 
 ### Passo 3 — Os modelos de pedido · 🧠 você
 Objetivo: ter pedidos prontos para trocar o texto e as URLs (baixados no passo 1).
+
+Os campos do pedido (todos opcionais, menos o que o modo exige):
+
+| Campo | O que é | Padrão |
+|---|---|---|
+| `modo` | `texto`, `imagem` ou `referencia` | `texto` |
+| `via` | `kie` ou `sand` | `kie` |
+| `duracao` | segundos, inteiro de 4 a 30 | `10` |
+| `proporcao` | `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` (ignorada no modo imagem) | `16:9` |
+| `audio` | gerar som junto | `true` |
+| `rosto_real` | `true` quando é o seu rosto: avisa acima de 10 s | — |
+| `referencias` | `imagens`, `videos`, `audios`: listas de `{url, funcao}` (só no modo referencia) | — |
+| `quadros` | `{primeiro, ultimo}` com URL (só no modo imagem; `primeiro` obrigatório) | — |
+| `cena`, `formato`, `camera` | texto dos blocos SCENE CONTEXT, FORMAT e CAMERA | — |
+| `prompt_livre` | texto solto, quando você quer deixar o modelo dirigir | — |
+| `vozes` | `{Nome: descrição da voz}` | — |
+| `acao` | lista de `{t: "0:00-0:04", texto, fala: {quem, diz}}` | — |
+| `audio_desc` | texto do bloco AUDIO | — |
+| `travas` | lista do que não pode mudar | — |
+
+Cada modelo usa uma parte: `02`, `04`, `05`, `06`, `07`, `09`, `10` mostram `referencias`; `03` mostra `quadros`; `07` mostra `rosto_real`; `05` e `10`, `prompt_livre`; `02`, `03`, `07`, `08`, `vozes` e `fala`.
+
 Conferência: `ls modelos/*.yaml | wc -l` → `10`.
 
 ### Passo 4 — Os testes · ⚙️ script
@@ -130,7 +152,7 @@ Objetivo: provar que o motor monta e valida certo, sem gastar nada.
 ```bash
 python3 -m unittest discover -s tests
 ```
-Conferência: `Ran 28 tests ... OK`. O teste de envio usa uma API falsa: confirma que a chamada vai para `createTask`, que consulta `recordInfo` com o `taskId` e que guarda o id em `<pedido>.tarefas.txt`. Os testes de `emendar` e `revisar` geram vídeos de 2 s com o próprio ffmpeg.
+Conferência: `Ran 29 tests ... OK`. O teste de envio usa uma API falsa: confirma que a chamada vai para `createTask`, que consulta `recordInfo` com o `taskId` e que guarda o id em `<pedido>.tarefas.txt`. Os testes de `emendar` e `revisar` geram vídeos de 2 s com o próprio ffmpeg.
 
 ### Passo 5 — Escrever o seu pedido · 🤖 Claude Code/Codex
 Objetivo: sair de uma frase para um pedido completo.
@@ -143,7 +165,7 @@ Conferência: `python3 magi2.py montar meu-pedido.yaml` imprime os blocos, sem `
 ```bash
 python3 magi2.py pedido meu-pedido.yaml
 ```
-Conferência: aparece o JSON e a linha `via: kie · <N> s · custo ~US$ <0,088 × N> por tentativa (orçamento com refação: ~US$ <o dobro>)`. Com 8 s: `~US$ 0.70` e `~US$ 1.41`. Leia os `aviso:`.
+Conferência: aparece o JSON e a linha `via: kie · <N> s · custo ~US$ <0,088 × N> por tentativa (orçamento com refação: ~US$ <o dobro>)`. Com 8 s: `~US$ 0.70` e `~US$ 1.40`. Leia os `aviso:`.
 
 ### Passo 7 — Subir os arquivos de referência · 🧠 você
 A API não aceita arquivo do seu computador, só **URL pública** (`https://...`). Use o upload da própria plataforma,
@@ -158,7 +180,8 @@ python3 magi2.py enviar meu-pedido.yaml --sim    # envia, espera até 30 min e b
 ```
 Conferência: `enviado: task ...`, uma linha de estado a cada 15 s, depois `baixado: meu-pedido.mp4` e `folha de revisão: meu-pedido.revisao.png`.
 
-Se a espera passar de 30 min: `python3 magi2.py status <task_id>` → `estado: success` e, quando pronto, `vídeo: <url>` com o comando para baixar e revisar.
+Se a espera passar de 30 min: `python3 magi2.py status <task_id>` → `estado: <nome>` e, quando pronto, `vídeo: <url>` com o comando para baixar e revisar.
+Os nomes de estado vêm do kie (fonte não verificada): o motor trata `success`/`succeeded`/`completed`/`done` como pronto e `fail`/`failed`/`error` como falha; qualquer outro (ex.: `waiting`, `generating`) é "ainda gerando".
 
 ### Passo 9 — Via oficial da Sand.ai (opcional) · 🤖
 A classe `ViaSand` existe e hoje recusa o envio de propósito. Prompt:
@@ -173,14 +196,17 @@ python3 magi2.py emendar final.mp4 clipe1.mp4 clipe2.mp4 clipe3.mp4
 ```
 Na folha: o rosto e os detalhes travados se mantêm? O texto saiu escrito certo?
 **O áudio você ouve com fone**: eco, voz mudando, fala cortada no fim. Se o som falhar, gere de novo com `audio: false` no pedido e ponha a voz por cima. O `emendar` aceita clipe sem áudio (põe silêncio) e clipe de outro tamanho (ajusta ao primeiro, com faixas pretas).
-Conferência: `folha de revisão: ...png` e `emendado: final.mp4 (3 clipes, 1920x1080)`.
+Conferência: `folha de revisão: ...png` e `emendado: final.mp4 (3 clipes, <largura>x<altura> do 1º clipe>)` — por exemplo `1920x1080` em 16:9 ou `1080x1920` em 9:16.
 
 ## 5. Agendamento e monitoramento
 
 Não há timer: cada vídeo é uma decisão de gasto. Para um lote, um envio por vez. Cada `enviar --sim` espera até 30 min,
 então 10 pedidos podem levar horas: rode em segundo plano.
+A pasta `lote/` precisa existir com os pedidos dentro. `PY` aponta o Python que tem o PyYAML (o do `.venv`, se você usou o venv):
 ```bash
-nohup sh -c 'for p in lote/*.yaml; do python3 magi2.py enviar "$p" --sim || echo "falhou: $p" >> lote/falhas.txt; done' \
+mkdir -p lote && cp meu-pedido.yaml lote/          # ponha aqui os pedidos do lote
+PY=$(command -v python3)                            # com o venv ativo, já é o .venv/bin/python3
+nohup sh -c "for p in lote/*.yaml; do $PY magi2.py enviar \"\$p\" --sim || echo \"falhou: \$p\" >> lote/falhas.txt; done" \
   > lote/lote.log 2>&1 &
 tail -f lote/lote.log        # acompanhar; Ctrl+C só para de olhar
 ```
@@ -193,6 +219,7 @@ Para parar o lote: `pkill -f "magi2.py enviar"` (a tarefa já enviada continua n
 |---|---|
 | `erro no pedido: ...` | O motor barrou antes de gastar. Leia a mensagem: duração, proporção, limite de referências, URL não pública, via inexistente. |
 | `externally-managed-environment` no pip | Use `sudo apt install python3-yaml` ou o `.venv` do passo 1. |
+| `No module named 'yaml'` | O terminal não está com o venv ativo: `source .venv/bin/activate` (ou instale com `apt`). |
 | `falta KIE_API_KEY no ambiente` | `export KIE_API_KEY=<SUA_CHAVE>` no mesmo terminal. |
 | `kie não devolveu taskId` | O corpo da chamada não bate com a documentação atual. Compare `magi2.py pedido` com a doc do kie e ajuste `corpo()`. |
 | `ffmpeg não conseguiu emendar: ...` | A mensagem traz o fim do erro do ffmpeg; confira se os arquivos abrem (`ffprobe arquivo.mp4`). |

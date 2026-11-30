@@ -65,7 +65,7 @@ Quem faz: 🧠 você · ⚙️ script · 🤖 Claude Code/Codex
 ### Instalar
 ```bash
 git clone https://github.com/inematds/magi2 && cd magi2
-python3 -m unittest discover -s tests      # 28 testes, sem rede e sem chave
+python3 -m unittest discover -s tests      # 29 testes, sem rede e sem chave
 python3 magi2.py pedido modelos/01-motion-graphics.yaml
 ```
 

@@ -119,6 +119,8 @@ def validar(p: dict) -> list[str]:
     if modo == "imagem":
         if not url_publica(quadros.get("primeiro", "")):
             raise ErroPedido("modo imagem precisa de quadros.primeiro com url pública")
+        if quadros.get("ultimo") and not url_publica(quadros["ultimo"]):
+            raise ErroPedido("quadros.ultimo precisa de url pública")
         if "proporcao" in p:
             avisos.append("no modo imagem a proporção segue a imagem; 'proporcao' é ignorada")
 
@@ -219,8 +221,8 @@ def corpo(p: dict) -> dict:
 
 
 def custo(p: dict, via: str) -> tuple[float, float]:
-    s = PRECO_SEG.get(via, PRECO_SEG["kie"]) * p.get("duracao", 10)
-    return round(s, 2), round(s * FATOR_REFACAO, 2)
+    um = round(PRECO_SEG.get(via, PRECO_SEG["kie"]) * p.get("duracao", 10), 2)
+    return um, round(um * FATOR_REFACAO, 2)
 
 
 # --------------------------------------------------------------------- vias ---

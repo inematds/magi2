@@ -139,6 +139,12 @@ class TestCustoEEnvio(unittest.TestCase):
         um, dobro = magi2.custo({"duracao": 30}, "kie")
         self.assertAlmostEqual(um, 2.64)
         self.assertAlmostEqual(dobro, 5.28)
+        self.assertEqual(magi2.custo({"duracao": 8}, "kie"), (0.7, 1.4))
+
+    def test_ultimo_quadro_precisa_url_publica(self):
+        with self.assertRaises(magi2.ErroPedido):
+            magi2.validar({"modo": "imagem", "duracao": 8,
+                           "quadros": {"primeiro": "https://a.com/q.png", "ultimo": "http://localhost/y.jpg"}})
 
     def test_enviar_sem_sim_nao_toca_rede(self):
         modelo = str(RAIZ / "modelos" / "01-motion-graphics.yaml")

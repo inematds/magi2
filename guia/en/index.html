@@ -273,7 +273,7 @@
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Sections">
-    <a href="#jeitos">3 ways</a><a href="#importantes">Key questions</a><a href="#comecar">Try it</a><a href="#prova">Measured</a>
+    <a href="#jeitos">3 ways</a><a href="#importantes">Key questions</a><a href="#kit">What’s in the kit</a><a href="#comecar">Try it</a><a href="#prova">Measured</a>
   </nav>
   <span class="lang" aria-label="Language">
     <a href="../">PT</a>
@@ -311,7 +311,7 @@
 
 <!-- ========== EM UMA FRASE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
-  <p class="kicker">In one sentence</p>
+  <p class="kicker">What this kit is for</p>
   <p class="frase"><strong>You want AI video, with speech and music, without paying the price of the most expensive models and without burning credits on failed attempts.</strong> This free kit brings together what is known about MAGI-2, the Sand.ai video model released in November 2026, in three parts:</p>
   <ul class="tres-j">
     <li><b>prompt tips</b>: how to write your request and where the model fails;</li>
@@ -582,6 +582,28 @@
 </div></section>
 
 <!-- ========== ANTES DE INSTALAR ========== -->
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free. You pay for the subscription to the AI that writes the request (Claude or ChatGPT) and, separately, for each video generated on kie.ai, charged per second: ~US$ 0.088, a third-party price read on Nov 30, 2026. An 8 s video comes to ≈ US$ 0.70. Check the price on the official site.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>Claude Code or Codex reads the kit, tells you whether the idea works and writes the request with the spoken lines. This uses up your plan's limit.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>Builds the request, checks the limits, calculates the cost, makes the contact sheet and joins clips. It runs on your computer, without using any AI.</p></div>
+<div class="cu-c"><h3>🔌 External service</h3><p>kie.ai generates the video and charges per second, in credits. Each new attempt is charged again. The program only sends with the <code>--sim</code> option.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Write the video request from your idea</td><td data-l="Who does it">🧠 Claude Code or Codex</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model in the open session</td></tr>
+<tr><td data-l="Step">Create the character sheet, if you want to use one</td><td data-l="Who does it">🧠 your image generator</td><td data-l="What it uses">depends on the generator you use</td><td data-l="Where to change the model">in the image generator you choose</td></tr>
+<tr><td data-l="Step">Check the request and see the cost before sending</td><td data-l="Who does it">⚙️ the kit's program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Put photos, videos and voice at public links, if any</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">depends on where you store them</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Generate and download the video</td><td data-l="Who does it">🔌 kie.ai</td><td data-l="What it uses">charges per second of video</td><td data-l="Where to change the model">fixed in the code</td></tr>
+<tr><td data-l="Step">Review the frames and listen to the sound with headphones</td><td data-l="Who does it">🙋 you, with the program's contact sheet</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Join short clips into a single video</td><td data-l="Who does it">⚙️ the kit's program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+</table></div>
+<p class="cu-n">What drives up the cost is the duration and redoing: there is only 1080p, with no cheap draft, and the program already shows a budget with double the amount. The kie.ai key goes in the <code>KIE_API_KEY</code> variable, in your terminal.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
   <p class="kicker">Before you install</p>
   <h2>What you need, and what the kit doesn't promise</h2>
@@ -608,6 +630,34 @@
 </div></section>
 
 <!-- ========== NA PRÁTICA ========== -->
+<section id="kit"><div class="wrap">
+<p class="kicker">What’s in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you write a good video request for MAGI-2, with spoken lines in Portuguese, and see the estimated cost before spending credits. You get everything in the list below. The kit is free and lives in a single folder; generating the video is paid, per second, on the service where you have an account.</p>
+<div class="duas">
+<div class="bloco">
+<h3>The main pieces</h3>
+<ul class="lista sim">
+<li><div><strong>Request and cost check</strong><span>builds the request text, blocks anything that goes past the model's limits and shows the estimated cost, without sending anything.</span></div></li>
+<li><div><strong>Sending with your confirmation</strong><span>sends the request to kie.ai only after your yes, waits for it to be ready and downloads the video. Requires a key and credits.</span></div></li>
+<li><div><strong>Review sheet</strong><span>puts 6 frames of the video into one image, so you can see whether the face and the text hold up. The sound you check by ear.</span></div></li>
+<li><div><strong>Clip stitching</strong><span>joins two or more short clips into a single video and adjusts the size of all of them to match the first.</span></div></li>
+<li><div><strong>10 ready-made requests</strong><span>give you examples to adapt: ad, talking character, dialogue, video editing, brand opener and others.</span></div></li>
+<li><div><strong>Prompt tips (in Portuguese)</strong><span>explain how to write scenes, spoken lines, voices and camera, and in which cases it's better not to use the model.</span></div></li>
+<li><div><strong>Character and setting recipe (in Portuguese)</strong><span>gives you two texts for creating, in your image generator, the references that help keep the same face and place.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What comes with it</h3>
+<ul class="lista sim">
+<li><div><strong>Playbook (in Portuguese)</strong><span>shows the path from an empty folder to your first video, step by step, and what to do when something goes wrong.</span></div></li>
+<li><div><strong>Model fact sheet and sources (in Portuguese)</strong><span>brings together limits, prices read on 11/30/2026, where to access the model and results of third-party tests, with the sources.</span></div></li>
+<li><div><strong>Program tests</strong><span>check whether the program and the 10 requests work, with no internet and without spending. They don't assess the quality of the videos.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">Try it</p>
   <h2>To get started, paste this prompt into your AI</h2>

@@ -42,6 +42,34 @@ Não envie nada para a API antes do meu sim.
 - **Guia de 7 níveis e dois vídeos de teste** comparando com o Seedance 2.5 (conteúdo patrocinado pelo Higgsfield; uma geração por teste).
 - **[PR higgsfree #30](https://github.com/l-portet/higgsfree/pull/30)**: campos e preço do MAGI-2 no kie.ai (marcado como não verificado).
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Você paga a assinatura da IA que escreve o pedido (Claude ou ChatGPT) e, à parte, cada vídeo gerado no kie.ai, cobrado por segundo: ~US$ 0,088, preço de terceiros lido em 30/11/2026. Um vídeo de 8 s sai por ≈ US$ 0,70. Confira o preço no site oficial.
+
+- **🧠 IA:** O Claude Code ou o Codex lê o kit, diz se a ideia serve e escreve o pedido com as falas. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Monta o pedido, confere os limites, calcula o custo, faz a folha de quadros e emenda clipes. Roda no seu computador, sem gastar IA.
+- **🔌 Serviço externo:** O kie.ai gera o vídeo e cobra por segundo, em créditos. Cada nova tentativa é cobrada de novo. O programa só envia com a opção `--sim`.
+
+## O que vem no kit
+
+Este kit serve para você escrever um bom pedido de vídeo ao MAGI-2, com falas em português, e ver o custo estimado antes de gastar crédito. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Conferência do pedido e do custo](magi2.py)**: monta o texto do pedido, barra o que passa dos limites do modelo e mostra o custo estimado, sem enviar nada.
+- **[Envio com a sua confirmação](magi2.py)**: envia o pedido ao kie.ai só depois do seu sim, espera ficar pronto e baixa o vídeo. Precisa de chave e crédito.
+- **[Folha de revisão](magi2.py)**: junta 6 quadros do vídeo numa imagem, para você ver se o rosto e os textos se mantêm. O som você confere de ouvido.
+- **[Emenda de clipes](magi2.py)**: junta dois ou mais clipes curtos num vídeo só e ajusta o tamanho de todos ao do primeiro.
+- **[10 pedidos prontos](modelos/)**: trazem exemplos para adaptar: anúncio, personagem falando, diálogo, edição de vídeo, vinheta de marca e outros.
+- **[Dicas de prompt](PROMPTS.md)**: explicam como escrever cenas, falas, vozes e câmera, e em que casos é melhor não usar o modelo.
+- **[Receita de personagem e cenário](modelos/folha-personagem.md)**: traz dois textos para criar, no seu gerador de imagem, as referências que ajudam a manter o mesmo rosto e lugar.
+
+**O que vem junto**
+
+- **[Playbook](PLAYBOOK.md)**: mostra o caminho da pasta vazia ao primeiro vídeo, passo a passo, e o que fazer quando algo dá errado.
+- **[Ficha do modelo e fontes](FONTES.md)**: reúne limites, preços lidos em 30/11/2026, onde acessar e resultados de testes de terceiros, com as fontes.
+- **[Testes do programa](tests/test_magi2.py)**: conferem se o programa e os 10 pedidos funcionam, sem internet e sem gastar. Não avaliam a qualidade dos vídeos.
+
 ## O processo, do início ao fim
 
 Quem faz: 🧠 você · ⚙️ script · 🤖 Claude Code/Codex
